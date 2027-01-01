@@ -1,58 +1,57 @@
-import { useState, SyntheticEvent } from "react";
-
-import {  TextField, InputLabel, MenuItem, Select, Grid, Button, SelectChangeEvent } from '@mui/material';
-
-import { PatientFormValues, Gender } from "../../types";
+import { useState } from 'react';
+import {
+  TextField,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
+  FormHelperText,
+  SelectChangeEvent,
+  Button,
+} from '@mui/material';
+import { Gender, PatientFormValues } from '../../types';
 
 interface Props {
-  onCancel: () => void;
   onSubmit: (values: PatientFormValues) => void;
+  onCancel: () => void;
+  error?: string;
 }
 
-interface GenderOption{
-  value: Gender;
-  label: string;
-}
-
-const genderOptions: GenderOption[] = Object.values(Gender).map(v => ({
-  value: v, label: v.toString()
-}));
-
-const AddPatientForm = ({ onCancel, onSubmit }: Props) => {
+const AddPatientForm = ({ onSubmit, onCancel, error }: Props) => {
   const [name, setName] = useState('');
   const [occupation, setOccupation] = useState('');
   const [ssn, setSsn] = useState('');
   const [dateOfBirth, setDateOfBirth] = useState('');
-  const [gender, setGender] = useState(Gender.Other);
+  const [gender, setGender] = useState<Gender>(Gender.Other);
 
   const onGenderChange = (event: SelectChangeEvent<string>) => {
     event.preventDefault();
-    if ( typeof event.target.value === "string") {
+    if (typeof event.target.value === 'string') {
       const value = event.target.value;
-      const gender = Object.values(Gender).find(g => g.toString() === value);
-      if (gender) {
-        setGender(gender);
+      const found = Object.values(Gender).find((g) => g === value);
+      if (found) {
+        setGender(found);
       }
     }
   };
 
-  const addPatient = (event: SyntheticEvent) => {
+  const createPatient = (event: React.SyntheticEvent) => {
     event.preventDefault();
     onSubmit({
       name,
       occupation,
       ssn,
       dateOfBirth,
-      gender
+      gender,
     });
   };
 
   return (
     <div>
-      <form onSubmit={addPatient}>
+      <form onSubmit={createPatient}>
         <TextField
           label="Name"
-          fullWidth 
+          fullWidth
           value={name}
           onChange={({ target }) => setName(target.value)}
         />
@@ -75,44 +74,27 @@ const AddPatientForm = ({ onCancel, onSubmit }: Props) => {
           value={occupation}
           onChange={({ target }) => setOccupation(target.value)}
         />
-
-        <InputLabel sx={{ marginTop: 2.5 }}>Gender</InputLabel>
-        <Select
-          label="Gender"
-          fullWidth
-          value={gender}
-          onChange={onGenderChange}
-        >
-        {genderOptions.map(option =>
-          <MenuItem
-            key={option.label}
-            value={option.value}
+        <FormControl fullWidth style={{ marginTop: 15 }}>
+          <InputLabel id="gender-label">Gender</InputLabel>
+          <Select
+            label="Gender"
+            labelId="gender-label"
+            value={gender}
+            onChange={onGenderChange}
           >
-            {option.label
-          }</MenuItem>
-        )}
-        </Select>
-
-        <Grid container justifyContent="space-between" sx={{ marginTop: 2 }}>
-          <Grid size="auto">
-            <Button
-              color="secondary"
-              variant="contained"
-              type="button"
-              onClick={onCancel}
-            >
-              Cancel
-            </Button>
-          </Grid>
-          <Grid size="auto">
-            <Button
-              type="submit"
-              variant="contained"
-            >
-              Add
-            </Button>
-          </Grid>
-        </Grid>
+            <MenuItem value={Gender.Male}>Male</MenuItem>
+            <MenuItem value={Gender.Female}>Female</MenuItem>
+            <MenuItem value={Gender.Other}>Other</MenuItem>
+          </Select>
+          <FormHelperText>Select gender</FormHelperText>
+        </FormControl>
+        {error && <p style={{ color: 'red' }}>{error}</p>}
+        <Button type="submit" variant="contained" color="primary">
+          Add
+        </Button>
+        <Button type="button" variant="outlined" color="primary" onClick={onCancel}>
+          Cancel
+        </Button>
       </form>
     </div>
   );

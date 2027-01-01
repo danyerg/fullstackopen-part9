@@ -8,6 +8,35 @@ const patients: Patient[] = [
     ssn: '090786-122X',
     gender: Gender.Male,
     occupation: 'New york city cop',
+    entries: [
+      {
+        id: 'd811e46d-70b3-4d90-b090-4535c7cf8fb1',
+        date: '2015-01-02',
+        type: 'Hospital',
+        specialist: 'MD House',
+        diagnosisCodes: ['S62.5'],
+        description:
+          "Healing time appr. 2 weeks. patient doesn't remember how he got the injury.",
+        discharge: {
+          date: '2015-01-16',
+          criteria: 'Thumb has healed.',
+        },
+      },
+      {
+        id: 'fcd59fa6-c4b4-4fec-ac4d-df4fe1f85f62',
+        date: '2019-08-05',
+        type: 'OccupationalHealthcare',
+        specialist: 'MD House',
+        employerName: 'HyPD',
+        diagnosisCodes: ['Z57.1', 'Z74.3', 'M51.2'],
+        description:
+          'Patient mistakenly found himself in a nuclear plant waste site without protection gear.',
+        sickLeave: {
+          startDate: '2019-08-05',
+          endDate: '2019-08-28',
+        },
+      },
+    ],
   },
   {
     id: 'd2773598-f723-11e9-8f0b-362b9e155667',
@@ -16,6 +45,16 @@ const patients: Patient[] = [
     ssn: '300179-777A',
     gender: Gender.Male,
     occupation: 'Cop',
+    entries: [
+      {
+        id: 'a1b2c3d4-1111-2222-3333-444455556666',
+        date: '2020-03-11',
+        type: 'HealthCheck',
+        specialist: 'Dr. Feelgood',
+        description: 'Annual health check, everything looks fine.',
+        healthCheckRating: 0,
+      },
+    ],
   },
   {
     id: 'd27736ec-f723-11e9-8f0b-362b9e155667',
@@ -24,6 +63,7 @@ const patients: Patient[] = [
     ssn: '250470-555L',
     gender: Gender.Other,
     occupation: 'Technician',
+    entries: [],
   },
   {
     id: 'd2773822-f723-11e9-8f0b-362b9e155667',
@@ -32,6 +72,20 @@ const patients: Patient[] = [
     ssn: '050174-432N',
     gender: Gender.Female,
     occupation: 'Forensic Pathologist',
+    entries: [
+      {
+        id: 'b2c3d4e5-2222-3333-4444-555566667777',
+        date: '2018-09-20',
+        type: 'Hospital',
+        specialist: 'MD House',
+        diagnosisCodes: ['J06.9'],
+        description: 'Acute upper respiratory infection.',
+        discharge: {
+          date: '2018-09-25',
+          criteria: 'Recovered fully.',
+        },
+      },
+    ],
   },
   {
     id: 'd2773c6e-f723-11e9-8f0b-362b9e155667',
@@ -40,6 +94,7 @@ const patients: Patient[] = [
     ssn: '090471-8890',
     gender: Gender.Male,
     occupation: 'Digital evangelist',
+    entries: [],
   },
 ];
 
